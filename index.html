@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Radio MonteVerde — anteprima del sito">
+  <title>Radio MonteVerde — Demo statica</title>
+  <link rel="icon" href="assets/etna-original-drawing.png?v=2" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenuto">Vai al contenuto</a>
+
+  <a class="scene-nav__brand" href="#home" aria-label="Radio MonteVerde, torna all'inizio">
+    <img src="assets/etna-original-drawing.png?v=2" alt="" width="840" height="530">
+  </a>
+
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Apri il menu delle scene">
+    <span class="menu-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+    <span class="menu-toggle__label">Menu</span>
+  </button>
+
+  <nav id="site-nav" class="scene-nav" aria-label="Navigazione tra le scene">
+    <ul class="scene-nav__list">
+      <li><a class="scene-nav__link is-active" href="#home" aria-current="location" aria-label="Vai alla scena Home"><span class="scene-nav__index">01</span><span class="scene-nav__label">Home</span></a></li>
+      <li><a class="scene-nav__link" href="#player" aria-label="Vai alla scena Ascolta"><span class="scene-nav__index">02</span><span class="scene-nav__label">Ascolta</span></a></li>
+      <li><a class="scene-nav__link" href="#programma" aria-label="Vai alla scena Ora"><span class="scene-nav__index">03</span><span class="scene-nav__label">Ora</span></a></li>
+      <li><a class="scene-nav__link" href="#palinsesto" aria-label="Vai alla scena Palinsesto"><span class="scene-nav__index">04</span><span class="scene-nav__label">Palinsesto</span></a></li>
+      <li><a class="scene-nav__link" href="#identita" aria-label="Vai alla scena Identità"><span class="scene-nav__index">05</span><span class="scene-nav__label">Identità</span></a></li>
+      <li><a class="scene-nav__link" href="#contatti" aria-label="Vai alla scena Contatti"><span class="scene-nav__index">06</span><span class="scene-nav__label">Contatti</span></a></li>
+    </ul>
+  </nav>
+
+  <main id="contenuto">
+    <section id="home" class="hero" aria-labelledby="hero-title">
+      <div class="hero-rings" aria-hidden="true">
+        <span class="hero-ring hero-ring--outer"></span>
+        <span class="hero-ring hero-ring--inner"></span>
+        <span class="hero-wave">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </span>
+      </div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-badges">
+            <span class="badge badge--demo">Demo</span>
+          </div>
+          <p class="eyebrow">Ascolta</p>
+          <h1 id="hero-title">Radio MonteVerde</h1>
+          <p class="lead">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+          <div class="hero-actions">
+            <a class="button button--primary" href="#player">Ascolta l'anteprima</a>
+            <a class="button button--ghost" href="#palinsesto">Vedi il palinsesto</a>
+          </div>
+        </div>
+      </div>
+
+      <p class="hero-scroll" aria-hidden="true">Scorri per il player <span>↓</span></p>
+    </section>
+
+    <section id="player" class="player-stage" aria-labelledby="player-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">02 · Ascolta</p>
+          <h2 id="player-title">Anteprima audio</h2>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+        </div>
+
+        <div id="demoPlayer" class="player-deck">
+          <figure class="player-deck__art">
+            <img src="assets/etna-original-drawing.png?v=2" alt="" width="840" height="530">
+          </figure>
+
+          <div class="player-deck__panel">
+            <p class="player-deck__kicker">Anteprima · audio non collegato</p>
+            <p class="player-deck__wordmark">Radio MonteVerde</p>
+            <p id="playerStatus" class="player-deck__status" role="status" aria-atomic="true">Anteprima in pausa.</p>
+
+            <div class="player-deck__controls">
+              <button id="demoToggle" class="player-deck__toggle" type="button" aria-pressed="false" aria-label="Avvia l'anteprima">
+                <svg class="player-deck__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path class="player-deck__icon-play" d="M8 5v14l11-7z"></path>
+                  <g class="player-deck__icon-pause">
+                    <rect x="6" y="5" width="4" height="14" rx="1"></rect>
+                    <rect x="14" y="5" width="4" height="14" rx="1"></rect>
+                  </g>
+                </svg>
+              </button>
+
+              <div class="player-deck__wave" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+
+            <div class="player-deck__volume">
+              <label for="demoVolume">Volume</label>
+              <input id="demoVolume" class="player-deck__range" type="range" min="0" max="100" value="70" disabled>
+              <span class="player-deck__volume-note">Demo</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="programma" class="section section--tight" aria-labelledby="programma-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">03 · Ora</p>
+          <h2 id="programma-title">Fascia attuale</h2>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+        </div>
+
+        <article class="now-card" aria-labelledby="currentTitle">
+          <div class="now-card__header">
+            <span class="badge badge--live">Simulazione · ora</span>
+            <p class="now-card__clock">Ora locale del browser: <time id="localClock" datetime="">--:--</time></p>
+          </div>
+          <p class="now-card__eyebrow">Fascia demo secondo l'orario locale</p>
+          <h3 id="currentTitle" class="now-card__title">In attesa dell'orario locale</h3>
+          <p id="currentWindow" class="now-card__window">Fascia oraria demo: —</p>
+          <p id="currentNote" class="now-card__note">Fascia calcolata sul dispositivo, senza dati esterni.</p>
+
+          <!-- FUTURA INTEGRAZIONE · now-playing API: sostituire la simulazione locale con i dati reali solo quando l'endpoint sarà disponibile e autorizzato. -->
+        </article>
+      </div>
+    </section>
+
+    <section id="palinsesto" class="section" aria-labelledby="palinsesto-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">04 · Programmazione</p>
+          <h2 id="palinsesto-title">Palinsesto</h2>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+        </div>
+
+        <ol class="schedule-list">
+          <li class="schedule-item" data-start="00:00" data-end="06:00">
+            <div class="schedule-time"><time datetime="00:00">00:00</time><span aria-hidden="true">–</span><span class="sr-only">alle</span><time datetime="06:00">06:00</time></div>
+            <div class="schedule-copy"><h3 class="schedule-title">Lorem ipsum</h3><p>Lorem ipsum dolor sit amet.</p></div>
+            <span class="current-badge" hidden>Ora · demo</span>
+          </li>
+          <li class="schedule-item" data-start="06:00" data-end="09:00">
+            <div class="schedule-time"><time datetime="06:00">06:00</time><span aria-hidden="true">–</span><span class="sr-only">alle</span><time datetime="09:00">09:00</time></div>
+            <div class="schedule-copy"><h3 class="schedule-title">Lorem ipsum dolor</h3><p>Lorem ipsum dolor sit amet.</p></div>
+            <span class="current-badge" hidden>Ora · demo</span>
+          </li>
+          <li class="schedule-item" data-start="09:00" data-end="12:00">
+            <div class="schedule-time"><time datetime="09:00">09:00</time><span aria-hidden="true">–</span><span class="sr-only">alle</span><time datetime="12:00">12:00</time></div>
+            <div class="schedule-copy"><h3 class="schedule-title">Lorem ipsum sit</h3><p>Lorem ipsum dolor sit amet.</p></div>
+            <span class="current-badge" hidden>Ora · demo</span>
+          </li>
+          <li class="schedule-item" data-start="12:00" data-end="15:00">
+            <div class="schedule-time"><time datetime="12:00">12:00</time><span aria-hidden="true">–</span><span class="sr-only">alle</span><time datetime="15:00">15:00</time></div>
+            <div class="schedule-copy"><h3 class="schedule-title">Lorem ipsum amet</h3><p>Lorem ipsum dolor sit amet.</p></div>
+            <span class="current-badge" hidden>Ora · demo</span>
+          </li>
+          <li class="schedule-item" data-start="15:00" data-end="18:00">
+            <div class="schedule-time"><time datetime="15:00">15:00</time><span aria-hidden="true">–</span><span class="sr-only">alle</span><time datetime="18:00">18:00</time></div>
+            <div class="schedule-copy"><h3 class="schedule-title">Lorem ipsum dolor sit</h3><p>Lorem ipsum dolor sit amet.</p></div>
+            <span class="current-badge" hidden>Ora · demo</span>
+          </li>
+          <li class="schedule-item" data-start="18:00" data-end="21:00">
+            <div class="schedule-time"><time datetime="18:00">18:00</time><span aria-hidden="true">–</span><span class="sr-only">alle</span><time datetime="21:00">21:00</time></div>
+            <div class="schedule-copy"><h3 class="schedule-title">Lorem ipsum adipiscing</h3><p>Lorem ipsum dolor sit amet.</p></div>
+            <span class="current-badge" hidden>Ora · demo</span>
+          </li>
+          <li class="schedule-item" data-start="21:00" data-end="00:00">
+            <div class="schedule-time"><time datetime="21:00">21:00</time><span aria-hidden="true">–</span><span class="sr-only">alle</span><time datetime="00:00">00:00</time></div>
+            <div class="schedule-copy"><h3 class="schedule-title">Lorem ipsum elit</h3><p>Lorem ipsum dolor sit amet.</p></div>
+            <span class="current-badge" hidden>Ora · demo</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="identita" class="section" aria-labelledby="identita-title">
+      <div class="container identity-grid">
+        <div class="identity-art" aria-hidden="true">
+          <div class="mountain-scene">
+            <span class="ridge ridge--back"></span>
+            <span class="ridge ridge--front"></span>
+          </div>
+        </div>
+        <div class="identity-copy">
+          <p class="eyebrow">05 · Identità</p>
+          <h2 id="identita-title">Lorem ipsum dolor sit amet.</h2>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+          <ul class="identity-tags">
+            <li>Lorem</li>
+            <li>Ipsum</li>
+            <li>Dolor</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contatti" class="section section--tight" aria-labelledby="contatti-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">06 · Contatti</p>
+          <h2 id="contatti-title">Contatti e social</h2>
+          <p>Aree da completare prima di una pubblicazione reale. Nessun indirizzo, link o account è stato impostato in questo mockup.</p>
+        </div>
+
+        <div class="contact-grid">
+          <article class="contact-card">
+            <h3>Scrivici</h3>
+            <p><span class="placeholder">E-mail <span>da definire</span></span></p>
+            <p><span class="placeholder">Telefono <span>da definire</span></span></p>
+          </article>
+          <article class="contact-card">
+            <h3>Social</h3>
+            <ul class="social-list">
+              <li><span class="social-placeholder">Instagram <small>URL da definire</small></span></li>
+              <li><span class="social-placeholder">Facebook <small>URL da definire</small></span></li>
+              <li><span class="social-placeholder">TikTok <small>URL da definire</small></span></li>
+              <li><span class="social-placeholder">YouTube <small>URL da definire</small></span></li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- FUTURA INTEGRAZIONE · contatti e social URL: inserire solo link reali verificati, senza credenziali o token. -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="footer-brand" href="#home" aria-label="Radio MonteVerde, torna alla Home">
+        <img class="footer-brand__logo" src="assets/etna-original-drawing.png?v=2" alt="" width="840" height="530">
+        <span class="footer-brand__wordmark">Radio MonteVerde</span>
+      </a>
+      <nav class="footer-links" aria-label="Link rapidi del sito">
+        <a href="#home">Home</a>
+        <a href="#player">Ascolta</a>
+        <a href="#palinsesto">Palinsesto</a>
+      </nav>
+      <p class="footer-note">Anteprima del sito</p>
+    </div>
+  </footer>
+</body>
+</html>
