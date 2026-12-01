@@ -53,10 +53,11 @@
     demoToggle.addEventListener("click", () => {
       const isPlaying = demoToggle.getAttribute("aria-pressed") !== "true";
       demoToggle.setAttribute("aria-pressed", String(isPlaying));
+      demoToggle.setAttribute("aria-label", isPlaying ? "Metti in pausa anteprima" : "Avvia anteprima");
       player.classList.toggle("is-playing", isPlaying);
       playerStatus.textContent = isPlaying
-        ? "Demo attiva: riproduzione simulata. Nessun audio e nessuna connessione a una stazione."
-        : "Demo in pausa. Nessun audio in riproduzione.";
+        ? "Demo attiva: riproduzione simulata."
+        : "Anteprima in pausa. Nessun audio.";
     });
   }
 
