@@ -18,7 +18,7 @@
   --radius: 20px;
   --container: 1120px;
   --scene-rail: 144px;
-  --mobile-nav-space: 4.75rem;
+  --mobile-nav-space: 6.75rem;
   --mini-player-space: 4.5rem;
 }
 
@@ -166,7 +166,7 @@ main,
   inset-inline-start: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  gap: 0.25rem;
   inline-size: 100%;
   margin: 0;
   padding: 0 0.5rem;
@@ -467,6 +467,8 @@ main > section > *,
 .container > *,
 .player-deck > *,
 .identity-grid > *,
+.whatsapp-layout > *,
+.whatsapp-card > *,
 .contact-grid > *,
 .footer-inner > * {
   min-inline-size: 0;
@@ -830,12 +832,12 @@ body.is-playing .hero-wave span {
 .identity-art {
   position: relative;
   overflow: hidden;
-  border: 1px solid var(--line);
+  aspect-ratio: 4 / 3;
+  min-block-size: 260px;
+  border: 1px solid rgba(86, 242, 160, 0.32);
   border-radius: 28px;
-  background:
-    linear-gradient(160deg, rgba(31, 191, 107, 0.14), rgba(7, 11, 9, 0.25) 55%, rgba(11, 59, 38, 0.5)),
-    var(--bg-elevated);
-  box-shadow: var(--shadow);
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow), 0 0 36px rgba(52, 211, 153, 0.08);
   isolation: isolate;
 }
 
@@ -1344,7 +1346,6 @@ body.is-playing .hero-wave span {
 .identity-art {
   display: flex;
   align-items: stretch;
-  min-block-size: 280px;
   padding: 0;
 }
 
@@ -1352,9 +1353,8 @@ body.is-playing .hero-wave span {
   display: block;
   inline-size: 100%;
   block-size: 100%;
-  min-block-size: 280px;
   object-fit: cover;
-  object-position: center 45%;
+  object-position: center 58%;
 }
 
 /* Le montagne disegnate restano nel markup ma non coprono la foto reale. */
@@ -1382,6 +1382,87 @@ body.is-playing .hero-wave span {
   background: rgba(31, 191, 107, 0.06);
   color: var(--green-bright);
   font-size: 0.82rem;
+}
+
+/* WhatsApp: scena dedicata, senza numero, link o messaggi simulati. */
+.whatsapp-section {
+  background:
+    radial-gradient(circle at 50% 32%, rgba(52, 211, 153, 0.1), transparent 26rem),
+    linear-gradient(180deg, transparent, rgba(11, 59, 38, 0.16), transparent);
+}
+
+.whatsapp-layout {
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 2.75rem);
+  justify-items: center;
+  align-content: center;
+  inline-size: min(100%, 760px);
+}
+
+.whatsapp-heading {
+  margin-block-end: 0;
+  text-align: center;
+}
+
+.whatsapp-heading p:not(.eyebrow) {
+  margin-block-start: 0.85rem;
+}
+
+.whatsapp-card {
+  display: grid;
+  gap: 1.25rem;
+  inline-size: 100%;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border: 1px solid rgba(52, 211, 153, 0.26);
+  border-radius: 26px;
+  background: linear-gradient(150deg, rgba(13, 32, 23, 0.92), rgba(7, 14, 10, 0.94));
+  box-shadow: var(--shadow), inset 0 1px 0 rgba(167, 243, 208, 0.08);
+}
+
+.whatsapp-card__icon {
+  display: grid;
+  place-items: center;
+  inline-size: clamp(52px, 9vw, 64px);
+  block-size: clamp(52px, 9vw, 64px);
+  border: 1px solid rgba(52, 211, 153, 0.34);
+  border-radius: 18px;
+  background: rgba(52, 211, 153, 0.1);
+  box-shadow: 0 0 28px rgba(52, 211, 153, 0.16);
+  color: #6ee7b7;
+}
+
+.whatsapp-card__icon svg {
+  inline-size: 56%;
+  block-size: 56%;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.6;
+}
+
+.whatsapp-card__icon .whatsapp-card__dots {
+  stroke-width: 2.4;
+}
+
+.whatsapp-card__body h3 {
+  margin-block-end: 0.75rem;
+  color: #d9fbe9;
+  font-size: 1.2rem;
+}
+
+.whatsapp-card__body p {
+  max-inline-size: 56ch;
+  margin: 0 0 1.5rem;
+  color: var(--muted);
+}
+
+@media (min-width: 700px) {
+  .whatsapp-card {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: 1.5rem;
+  }
 }
 
 /* Contatti e footer */
@@ -1576,27 +1657,33 @@ body.is-playing .hero-wave span {
 
   .scene-nav__list {
     position: static;
-    display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 0.15rem;
     inline-size: 100%;
     max-inline-size: 100%;
     margin: 0 auto;
     padding: 0.25rem;
     border: 1px solid var(--line);
-    border-radius: 999px;
+    border-radius: 22px;
     background: rgba(9, 18, 13, 0.94);
     box-shadow: 0 8px 26px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.05);
     transform: none;
+  }
+
+  .scene-nav__list > li {
+    flex: 1 1 22%;
+    max-inline-size: 25%;
   }
 
   .scene-nav__link {
     display: grid;
     justify-items: center;
     align-content: center;
-    gap: 0.05rem;
+    inline-size: 100%;
     min-block-size: 44px;
-    min-inline-size: 0;
+    min-inline-size: 44px;
     padding: 0.2rem 0.1rem;
     border-radius: 999px;
   }
@@ -1606,11 +1693,8 @@ body.is-playing .hero-wave span {
   }
 
   .scene-nav__label {
-    max-inline-size: 100%;
-    overflow: hidden;
     font-size: 0.625rem;
     letter-spacing: 0;
-    text-overflow: ellipsis;
     white-space: nowrap;
   }
 
@@ -1622,7 +1706,7 @@ body.is-playing .hero-wave span {
 
   .mini-player {
     inset-inline: 0.5rem;
-    inset-block-end: calc(4.5rem + env(safe-area-inset-bottom, 0px));
+    inset-block-end: calc(var(--mobile-nav-space) + 0.25rem + env(safe-area-inset-bottom, 0px));
     inline-size: auto;
     max-inline-size: none;
     gap: 0.5rem;
@@ -1649,7 +1733,7 @@ body.is-playing .hero-wave span {
   }
 
   .hero {
-    padding-block: 5.5rem calc(6.25rem + var(--mini-player-space) + env(safe-area-inset-bottom, 0px));
+    padding-block: 5.5rem calc(6.25rem + var(--mobile-nav-space) + env(safe-area-inset-bottom, 0px));
     background-position: 58% center;
   }
 
@@ -1705,11 +1789,11 @@ body.is-playing .hero-wave span {
 
   .player-stage,
   .section {
-    padding-block-end: calc(6.25rem + var(--mini-player-space) + env(safe-area-inset-bottom, 0px));
+    padding-block-end: calc(6.25rem + var(--mobile-nav-space) + env(safe-area-inset-bottom, 0px));
   }
 
   .site-footer {
-    padding-block-end: calc(6.75rem + var(--mini-player-space) + env(safe-area-inset-bottom, 0px));
+    padding-block-end: calc(6.75rem + var(--mobile-nav-space) + env(safe-area-inset-bottom, 0px));
   }
 }
 

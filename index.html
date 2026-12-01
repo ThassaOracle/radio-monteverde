@@ -8,6 +8,7 @@
   <title>Radio MonteVerde — Demo statica</title>
   <link rel="icon" href="assets/etna-original-drawing.png?v=2" type="image/png">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="mobile-nav.css">
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -29,6 +30,7 @@
       <li><a class="scene-nav__link" href="#programma" aria-label="Vai alla scena Ora"><span class="scene-nav__label">Ora</span></a></li>
       <li><a class="scene-nav__link" href="#palinsesto" aria-label="Vai alla scena Palinsesto"><span class="scene-nav__label">Palinsesto</span></a></li>
       <li><a class="scene-nav__link" href="#identita" aria-label="Vai alla scena Identità"><span class="scene-nav__label">Identità</span></a></li>
+      <li><a class="scene-nav__link" href="#whatsapp" aria-label="Vai alla scena WhatsApp"><span class="scene-nav__label">WhatsApp</span></a></li>
       <li><a class="scene-nav__link" href="#contatti" aria-label="Vai alla scena Contatti"><span class="scene-nav__label">Contatti</span></a></li>
     </ul>
   </nav>
@@ -223,7 +225,7 @@
     <section id="identita" class="section" aria-labelledby="identita-title">
       <div class="container identity-grid">
         <div class="identity-art" aria-hidden="true">
-          <img class="identity-art__image" src="assets/etna-night-hero-v1.png?v=2" alt="">
+          <img class="identity-art__image" src="assets/sicilia-coast-identity-v1.png" alt="">
           <div class="mountain-scene">
             <span class="ridge ridge--back"></span>
             <span class="ridge ridge--front"></span>
@@ -243,6 +245,33 @@
       </div>
     </section>
 
+    <section id="whatsapp" class="section whatsapp-section" aria-labelledby="whatsapp-title">
+      <div class="container whatsapp-layout">
+        <div class="section-heading whatsapp-heading">
+          <p class="eyebrow">WhatsApp</p>
+          <h2 id="whatsapp-title">Scrivi alla radio</h2>
+          <p>Dediche e messaggi vocali.</p>
+        </div>
+
+        <article class="whatsapp-card" aria-labelledby="whatsapp-card-title">
+          <div class="whatsapp-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false">
+              <path d="M20 11.6a7.9 7.9 0 0 1-11.7 6.9L4 20l1.6-4.2A7.9 7.9 0 1 1 20 11.6Z"></path>
+              <path class="whatsapp-card__dots" d="M9 11.6h.01M12 11.6h.01M15 11.6h.01"></path>
+            </svg>
+          </div>
+          <div class="whatsapp-card__body">
+            <h3 id="whatsapp-card-title">Contatto WhatsApp</h3>
+            <p>Il contatto WhatsApp non è ancora configurato: nessun numero è impostato e nessun messaggio viene inviato.</p>
+            <button class="contact-cta" type="button" disabled aria-disabled="true">
+              <span>WhatsApp</span>
+              <span class="contact-cta__note">Numero da configurare</span>
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <section id="contatti" class="section section--tight" aria-labelledby="contatti-title">
       <div class="container">
         <div class="section-heading">
@@ -252,14 +281,6 @@
         </div>
 
         <div class="contact-grid">
-          <article class="contact-card">
-            <h3>Scrivi alla radio</h3>
-            <p>Il contatto WhatsApp non è ancora configurato: nessun numero è impostato e nessun messaggio viene inviato.</p>
-            <button class="contact-cta" type="button" disabled aria-disabled="true">
-              <span>WhatsApp</span>
-              <span class="contact-cta__note">Numero da configurare</span>
-            </button>
-          </article>
           <article class="contact-card">
             <h3>Scrivici</h3>
             <p><span class="placeholder">E-mail <span>da definire</span></span></p>
@@ -291,6 +312,7 @@
         <a href="#home">Home</a>
         <a href="#player">Ascolta</a>
         <a href="#palinsesto">Palinsesto</a>
+        <a href="#whatsapp">WhatsApp</a>
         <a href="admin.html">Bozza palinsesto</a>
       </nav>
       <p class="footer-note">Anteprima del sito</p>
