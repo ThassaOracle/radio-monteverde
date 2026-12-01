@@ -28,7 +28,6 @@
     <ul class="scene-nav__list">
       <li><a class="scene-nav__link is-active" href="#home" aria-current="location" aria-label="Vai alla scena Home"><span class="scene-nav__label">Home</span></a></li>
       <li><a class="scene-nav__link" href="#player" aria-label="Vai alla scena Ascolta"><span class="scene-nav__label">Ascolta</span></a></li>
-      <li><a class="scene-nav__link" href="#programma" aria-label="Vai alla scena Ora"><span class="scene-nav__label">Ora</span></a></li>
       <li><a class="scene-nav__link" href="#palinsesto" aria-label="Vai alla scena Palinsesto"><span class="scene-nav__label">Palinsesto</span></a></li>
       <li><a class="scene-nav__link" href="#identita" aria-label="Vai alla scena Identità"><span class="scene-nav__label">Identità</span></a></li>
       <li><a class="scene-nav__link" href="#whatsapp" aria-label="Vai alla scena WhatsApp"><span class="scene-nav__label">WhatsApp</span></a></li>
@@ -144,42 +143,6 @@
               <span class="player-deck__volume-note">Demo</span>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="programma" class="section section--tight" aria-labelledby="programma-title">
-      <div class="container">
-        <div class="section-heading">
-          <p class="eyebrow">03 · Ora</p>
-          <h2 id="programma-title">Fascia attuale</h2>
-          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-        </div>
-
-        <div class="onair-grid">
-          <article class="now-card" aria-labelledby="currentTitle">
-            <div class="now-card__header">
-              <span class="badge badge--live">Simulazione · ora</span>
-              <p class="now-card__clock">Ora locale del browser: <time id="localClock" datetime="">--:--</time></p>
-            </div>
-            <p class="now-card__eyebrow">Adesso</p>
-            <h3 id="currentTitle" class="now-card__title">In attesa dell'orario locale</h3>
-            <p id="currentWindow" class="now-card__window">Fascia oraria demo: —</p>
-            <p id="currentNote" class="now-card__note">Fascia calcolata sul dispositivo, senza dati esterni.</p>
-
-            <!-- FUTURA INTEGRAZIONE · now-playing API: sostituire la simulazione locale con i dati reali solo quando l'endpoint sarà disponibile e autorizzato. -->
-          </article>
-
-          <article class="now-card next-card" aria-labelledby="nextTitle">
-            <div class="now-card__header">
-              <span class="badge badge--live">Simulazione · dopo</span>
-              <p class="now-card__clock">Fascia successiva sull'orario locale</p>
-            </div>
-            <p class="now-card__eyebrow">Dopo</p>
-            <h3 id="nextTitle" class="now-card__title">In attesa dell'orario locale</h3>
-            <p id="nextWindow" class="now-card__window">Fascia oraria demo: —</p>
-            <p class="now-card__note">Prossima fascia calcolata sul dispositivo, senza dati esterni.</p>
-          </article>
         </div>
       </div>
     </section>
@@ -328,5 +291,6 @@
       <p class="footer-note">Anteprima del sito</p>
     </div>
   </footer>
+  <a class="mobile-listen-fab" href="#player" aria-label="Vai alla sezione ascolta"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>Ascolta</a>
 </body>
 </html>
