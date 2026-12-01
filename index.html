@@ -33,6 +33,26 @@
     </ul>
   </nav>
 
+  <!-- Player compatto: compare solo quando il deck non è in viewport. Nessun audio collegato. -->
+  <div id="miniPlayer" class="mini-player" hidden>
+    <img class="mini-player__art" src="assets/etna-original-drawing.png?v=2" alt="" width="840" height="530">
+    <div class="mini-player__copy">
+      <strong class="mini-player__name">Radio MonteVerde</strong>
+      <span class="mini-player__note">Anteprima · audio non collegato</span>
+    </div>
+    <button id="miniToggle" class="mini-player__toggle" type="button" aria-pressed="false" aria-label="Avvia anteprima">
+      <svg class="player-deck__icon player-deck__icon-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M8 5v14l11-7z"></path>
+      </svg>
+      <svg class="player-deck__icon player-deck__icon-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <rect x="6" y="5" width="4" height="14" rx="1"></rect>
+        <rect x="14" y="5" width="4" height="14" rx="1"></rect>
+      </svg>
+      <span class="mini-player__toggle-text" id="miniToggleText">Avvia</span>
+    </button>
+    <a class="mini-player__link" href="#player">Ascolta</a>
+  </div>
+
   <main id="contenuto">
     <section id="home" class="hero" aria-labelledby="hero-title">
       <div class="hero-rings" aria-hidden="true">
@@ -86,15 +106,18 @@
           </div>
 
           <div class="player-deck__controls">
-            <button id="demoToggle" class="player-deck__toggle" type="button" aria-pressed="false" aria-label="Avvia anteprima">
-              <svg class="player-deck__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                <path class="player-deck__icon-play" d="M8 5v14l11-7z"></path>
-                <g class="player-deck__icon-pause">
-                  <rect x="6" y="5" width="4" height="14" rx="1"></rect>
-                  <rect x="14" y="5" width="4" height="14" rx="1"></rect>
-                </g>
-              </svg>
-            </button>
+            <div class="player-deck__play">
+              <button id="demoToggle" class="player-deck__toggle" type="button" aria-pressed="false" aria-label="Avvia anteprima">
+                <svg class="player-deck__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path class="player-deck__icon-play" d="M8 5v14l11-7z"></path>
+                  <g class="player-deck__icon-pause">
+                    <rect x="6" y="5" width="4" height="14" rx="1"></rect>
+                    <rect x="14" y="5" width="4" height="14" rx="1"></rect>
+                  </g>
+                </svg>
+              </button>
+              <span class="player-deck__toggle-text" id="demoToggleText">Avvia</span>
+            </div>
 
             <div class="player-deck__wave" aria-hidden="true">
               <span></span><span></span><span></span><span></span><span></span><span></span>
@@ -121,18 +144,31 @@
           <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
         </div>
 
-        <article class="now-card" aria-labelledby="currentTitle">
-          <div class="now-card__header">
-            <span class="badge badge--live">Simulazione · ora</span>
-            <p class="now-card__clock">Ora locale del browser: <time id="localClock" datetime="">--:--</time></p>
-          </div>
-          <p class="now-card__eyebrow">Fascia demo secondo l'orario locale</p>
-          <h3 id="currentTitle" class="now-card__title">In attesa dell'orario locale</h3>
-          <p id="currentWindow" class="now-card__window">Fascia oraria demo: —</p>
-          <p id="currentNote" class="now-card__note">Fascia calcolata sul dispositivo, senza dati esterni.</p>
+        <div class="onair-grid">
+          <article class="now-card" aria-labelledby="currentTitle">
+            <div class="now-card__header">
+              <span class="badge badge--live">Simulazione · ora</span>
+              <p class="now-card__clock">Ora locale del browser: <time id="localClock" datetime="">--:--</time></p>
+            </div>
+            <p class="now-card__eyebrow">Adesso</p>
+            <h3 id="currentTitle" class="now-card__title">In attesa dell'orario locale</h3>
+            <p id="currentWindow" class="now-card__window">Fascia oraria demo: —</p>
+            <p id="currentNote" class="now-card__note">Fascia calcolata sul dispositivo, senza dati esterni.</p>
 
-          <!-- FUTURA INTEGRAZIONE · now-playing API: sostituire la simulazione locale con i dati reali solo quando l'endpoint sarà disponibile e autorizzato. -->
-        </article>
+            <!-- FUTURA INTEGRAZIONE · now-playing API: sostituire la simulazione locale con i dati reali solo quando l'endpoint sarà disponibile e autorizzato. -->
+          </article>
+
+          <article class="now-card next-card" aria-labelledby="nextTitle">
+            <div class="now-card__header">
+              <span class="badge badge--live">Simulazione · dopo</span>
+              <p class="now-card__clock">Fascia successiva sull'orario locale</p>
+            </div>
+            <p class="now-card__eyebrow">Dopo</p>
+            <h3 id="nextTitle" class="now-card__title">In attesa dell'orario locale</h3>
+            <p id="nextWindow" class="now-card__window">Fascia oraria demo: —</p>
+            <p class="now-card__note">Prossima fascia calcolata sul dispositivo, senza dati esterni.</p>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -187,6 +223,7 @@
     <section id="identita" class="section" aria-labelledby="identita-title">
       <div class="container identity-grid">
         <div class="identity-art" aria-hidden="true">
+          <img class="identity-art__image" src="assets/etna-night-hero-v1.png?v=2" alt="">
           <div class="mountain-scene">
             <span class="ridge ridge--back"></span>
             <span class="ridge ridge--front"></span>
@@ -215,6 +252,14 @@
         </div>
 
         <div class="contact-grid">
+          <article class="contact-card">
+            <h3>Scrivi alla radio</h3>
+            <p>Il contatto WhatsApp non è ancora configurato: nessun numero è impostato e nessun messaggio viene inviato.</p>
+            <button class="contact-cta" type="button" disabled aria-disabled="true">
+              <span>WhatsApp</span>
+              <span class="contact-cta__note">Numero da configurare</span>
+            </button>
+          </article>
           <article class="contact-card">
             <h3>Scrivici</h3>
             <p><span class="placeholder">E-mail <span>da definire</span></span></p>
@@ -246,6 +291,7 @@
         <a href="#home">Home</a>
         <a href="#player">Ascolta</a>
         <a href="#palinsesto">Palinsesto</a>
+        <a href="admin.html">Bozza palinsesto</a>
       </nav>
       <p class="footer-note">Anteprima del sito</p>
     </div>

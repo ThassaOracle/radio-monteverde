@@ -44,21 +44,54 @@
     }
   }
 
-  /* Demo player: cambia solo lo stato visibile e annunciato, senza avviare audio. */
+  /* Demo player: un solo stato condiviso tra deck e mini-player, senza audio reale. */
   const player = document.getElementById("demoPlayer");
   const demoToggle = document.getElementById("demoToggle");
   const playerStatus = document.getElementById("playerStatus");
+  const demoLabel = document.getElementById("demoToggleText");
+  const miniPlayer = document.getElementById("miniPlayer");
+  const miniToggle = document.getElementById("miniToggle");
+  const miniLabel = document.getElementById("miniToggleText");
 
   if (player && demoToggle && playerStatus) {
-    demoToggle.addEventListener("click", () => {
-      const isPlaying = demoToggle.getAttribute("aria-pressed") !== "true";
+    let isPlaying = false;
+
+    const setPlaying = (next) => {
+      isPlaying = Boolean(next);
+      const shortLabel = isPlaying ? "Pausa" : "Avvia";
+      const announcedLabel = isPlaying ? "Metti in pausa anteprima" : "Avvia anteprima";
+
       demoToggle.setAttribute("aria-pressed", String(isPlaying));
-      demoToggle.setAttribute("aria-label", isPlaying ? "Metti in pausa anteprima" : "Avvia anteprima");
+      demoToggle.setAttribute("aria-label", announcedLabel);
+      if (demoLabel) demoLabel.textContent = shortLabel;
+
+      if (miniToggle) {
+        miniToggle.setAttribute("aria-pressed", String(isPlaying));
+        miniToggle.setAttribute("aria-label", announcedLabel);
+      }
+      if (miniLabel) miniLabel.textContent = shortLabel;
+
       player.classList.toggle("is-playing", isPlaying);
+      if (miniPlayer) miniPlayer.classList.toggle("is-playing", isPlaying);
+      document.body.classList.toggle("is-playing", isPlaying);
       playerStatus.textContent = isPlaying
         ? "Demo attiva: riproduzione simulata."
         : "Anteprima in pausa. Nessun audio.";
-    });
+    };
+
+    demoToggle.addEventListener("click", () => setPlaying(!isPlaying));
+    if (miniToggle) miniToggle.addEventListener("click", () => setPlaying(!isPlaying));
+
+    /* Stato iniziale esplicito: nessun avvio automatico. */
+    setPlaying(false);
+
+    if (miniPlayer && "IntersectionObserver" in window) {
+      const miniObserver = new IntersectionObserver((entries) => {
+        const entry = entries[entries.length - 1];
+        miniPlayer.hidden = entry.isIntersecting;
+      }, { threshold: 0 });
+      miniObserver.observe(player);
+    }
   }
 
   /* Palinsesto dimostrativo calcolato sull'orario locale del browser. */
@@ -67,7 +100,104 @@
   const currentTitle = document.getElementById("currentTitle");
   const currentWindow = document.getElementById("currentWindow");
   const currentNote = document.getElementById("currentNote");
+  const nextTitle = document.getElementById("nextTitle");
+  const nextWindow = document.getElementById("nextWindow");
   const timeFormatter = new Intl.DateTimeFormat("it-IT", { hour: "2-digit", minute: "2-digit" });
+
+  /* Bozza locale della redazione: stessa chiave e stesse regole di admin.html. */
+  const STORAGE_KEY = "rmv.schedule.v1";
+  const SLOT_COUNT = 7;
+  const TITLE_MAX = 80;
+  const TIME_PATTERN = /^([01]\d|2[0-3]):([0-5]\d)$/;
+
+  function normalizeTime(value) {
+    if (typeof value !== "string") return null;
+    const match = TIME_PATTERN.exec(value.trim());
+    return match ? `${match[1]}:${match[2]}` : null;
+  }
+
+  /* Ritorna il piano valido oppure null: i titoli restano sempre testo semplice. */
+  function validatePlan(input) {
+    if (!input || typeof input !== "object") return null;
+    if (input.version !== 1 || !Array.isArray(input.slots) || input.slots.length !== SLOT_COUNT) return null;
+
+    const slots = [];
+    for (let index = 0; index < input.slots.length; index += 1) {
+      const raw = input.slots[index];
+      if (!raw || typeof raw !== "object") return null;
+      const title = typeof raw.title === "string" ? raw.title.trim() : "";
+      if (!title || title.length > TITLE_MAX) return null;
+      const start = normalizeTime(raw.start);
+      const end = normalizeTime(raw.end);
+      if (!start || !end) return null;
+      slots.push({ title, start, end });
+    }
+
+    if (slots[0].start !== "00:00") return null;
+    for (let index = 0; index < slots.length - 1; index += 1) {
+      if (slots[index].start >= slots[index + 1].start) return null;
+      if (slots[index].end !== slots[index + 1].start) return null;
+    }
+    if (slots[slots.length - 1].end !== "00:00") return null;
+
+    return { version: 1, slots };
+  }
+
+  function readStoredPlan() {
+    try {
+      const raw = window.localStorage.getItem(STORAGE_KEY);
+      if (!raw) return null;
+      let parsed = null;
+      try {
+        parsed = JSON.parse(raw);
+      } catch (error) {
+        return null;
+      }
+      return validatePlan(parsed);
+    } catch (error) {
+      return null;
+    }
+  }
+
+  /* I predefiniti sono quelli già nel DOM, catturati prima di ogni piano salvato. */
+  const defaultSlots = scheduleItems.map((item) => {
+    const title = item.querySelector(".schedule-title");
+    return {
+      title: title ? title.textContent.trim() : "",
+      start: item.dataset.start || "",
+      end: item.dataset.end || ""
+    };
+  });
+
+  function applyPlan(plan) {
+    if (!plan || !Array.isArray(plan.slots) || plan.slots.length !== scheduleItems.length) return;
+    scheduleItems.forEach((item, index) => {
+      const slot = plan.slots[index];
+      if (!slot) return;
+      const title = item.querySelector(".schedule-title");
+      const times = item.querySelectorAll("time");
+      item.dataset.start = slot.start;
+      item.dataset.end = slot.end;
+      if (title) title.textContent = slot.title;
+      if (times[0]) {
+        times[0].textContent = slot.start;
+        times[0].setAttribute("datetime", slot.start);
+      }
+      if (times[1]) {
+        times[1].textContent = slot.end;
+        times[1].setAttribute("datetime", slot.end);
+      }
+    });
+  }
+
+  /* Valid piano salvato prima del primo aggiornamento; dati non validi lasciano i predefiniti. */
+  applyPlan(readStoredPlan() || { version: 1, slots: defaultSlots });
+
+  window.addEventListener("storage", (event) => {
+    if (event.key !== STORAGE_KEY && event.key !== null) return;
+    applyPlan(readStoredPlan() || { version: 1, slots: defaultSlots });
+    if (scheduleItems.length > 0) updateSchedule(new Date());
+  });
 
   function toMinutes(value, isEnd) {
     const parts = value.split(":").map(Number);
@@ -85,6 +215,10 @@
   function updateSchedule(date) {
     const nowMinutes = date.getHours() * 60 + date.getMinutes();
     const active = scheduleItems.find((item) => isActive(item, nowMinutes)) || null;
+    /* Ultima fascia → prima: il giorno riparte da 00:00. */
+    const nextItem = active
+      ? scheduleItems[(scheduleItems.indexOf(active) + 1) % scheduleItems.length]
+      : null;
 
     scheduleItems.forEach((item) => {
       const isCurrent = item === active;
@@ -117,6 +251,21 @@
       } else {
         currentTitle.textContent = "Nessun programma demo in questa fascia";
         currentWindow.textContent = "Fascia oraria demo: —";
+      }
+    }
+
+    if (nextTitle && nextWindow) {
+      if (nextItem) {
+        const title = nextItem.querySelector(".schedule-title");
+        const times = nextItem.querySelectorAll("time");
+        const windowText = times.length >= 2
+          ? `${times[0].textContent.trim()}–${times[1].textContent.trim()}`
+          : "—";
+        nextTitle.textContent = title ? title.textContent.trim() : "Programma demo";
+        nextWindow.textContent = `Fascia oraria demo: ${windowText}`;
+      } else {
+        nextTitle.textContent = "Nessun programma demo in questa fascia";
+        nextWindow.textContent = "Fascia oraria demo: —";
       }
     }
 
@@ -181,5 +330,32 @@
       const index = sceneSections.findIndex((section) => section.id === id);
       if (index >= 0) setActiveScene(index);
     });
+  }
+
+  /* Reveal progressivo: solo potenziamento. Senza JS o con movimento ridotto
+     il contenuto resta visibile; nessun scroll viene intercettato. */
+  const prefersReducedMotion = typeof window.matchMedia === "function"
+    && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if ("IntersectionObserver" in window && !prefersReducedMotion) {
+    const revealTargets = Array.from(document.querySelectorAll(
+      ".hero-copy, .player-deck, .section-heading, .now-card, .schedule-item, .identity-art, .identity-copy, .contact-card"
+    ));
+
+    if (revealTargets.length > 0) {
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-revealed");
+          revealObserver.unobserve(entry.target);
+        });
+      }, { root: null, rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
+
+      revealTargets.forEach((target) => {
+        target.classList.add("reveal");
+        revealObserver.observe(target);
+      });
+      document.documentElement.classList.add("has-reveal");
+    }
   }
 })();

@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Bozza locale del palinsesto di Radio MonteVerde: prototipo pubblico con dati salvati solo nel browser.">
+  <title>Bozza locale del palinsesto — Radio MonteVerde</title>
+  <link rel="icon" href="assets/etna-original-drawing.png?v=2" type="image/png">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #070b09;
+      --panel: rgba(13, 25, 18, 0.9);
+      --green: #1fbf6b;
+      --green-bright: #56f2a0;
+      --neon: #a8ff5c;
+      --text: #eef7f1;
+      --muted: #b9cbc0;
+      --line: rgba(86, 242, 160, 0.22);
+      --amber: #ffd98a;
+      --danger: #ff9f9f;
+      --radius: 18px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      line-height: 1.6;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 88% 4%, rgba(31, 191, 107, 0.14), transparent 32rem),
+        linear-gradient(180deg, #050806 0%, var(--bg) 45%, #050907 100%);
+    }
+
+    img {
+      display: block;
+      max-inline-size: 100%;
+    }
+
+    .wrap {
+      inline-size: min(980px, calc(100% - 2rem));
+      margin-inline: auto;
+    }
+
+    .site-head {
+      padding-block: 1rem;
+      border-block-end: 1px solid var(--line);
+      background: rgba(5, 9, 7, 0.8);
+    }
+
+    .site-head .wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: var(--text);
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .brand img {
+      inline-size: 78px;
+      block-size: 54px;
+      max-inline-size: 78px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 8px rgba(168, 255, 92, 0.32));
+    }
+
+    .brand span {
+      letter-spacing: 0.01em;
+    }
+
+    .tag {
+      padding: 0.25rem 0.7rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--neon);
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    main {
+      padding-block: clamp(2rem, 5vw, 3.5rem) 4rem;
+    }
+
+    .eyebrow {
+      margin: 0 0 0.6rem;
+      color: var(--green-bright);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.75rem, 4.5vw, 2.7rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      text-wrap: balance;
+    }
+
+    h1 span {
+      display: block;
+      margin-block-start: 0.35rem;
+      color: var(--amber);
+      font-size: clamp(0.95rem, 2.2vw, 1.15rem);
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    .intro p {
+      max-inline-size: 70ch;
+      margin: 0.9rem 0 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .banner {
+      margin-block: 1.5rem 2rem;
+      padding: 0.85rem 1rem;
+      border: 1px solid rgba(255, 217, 138, 0.4);
+      border-inline-start-width: 4px;
+      border-radius: 12px;
+      background: rgba(255, 217, 138, 0.07);
+      color: var(--amber);
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .panel {
+      padding: clamp(1rem, 3vw, 1.75rem);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    }
+
+    .panel h2 {
+      margin: 0 0 1rem;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+
+    .table-head {
+      display: none;
+    }
+
+    .slot-rows {
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .slot-row {
+      display: grid;
+      gap: 0.75rem;
+      padding: 1rem;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(11, 22, 15, 0.72);
+    }
+
+    .slot-label {
+      margin: 0;
+      color: var(--green-bright);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      font-variant-numeric: tabular-nums;
+      text-transform: uppercase;
+    }
+
+    .field {
+      display: grid;
+      gap: 0.3rem;
+      min-inline-size: 0;
+    }
+
+    .field label {
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .field input {
+      inline-size: 100%;
+      min-block-size: 2.75rem;
+      padding: 0.55rem 0.7rem;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #0a1510;
+      color: var(--text);
+      font: inherit;
+    }
+
+    .field input:focus-visible {
+      outline: 3px solid var(--green-bright);
+      outline-offset: 2px;
+    }
+
+    .error,
+    .status {
+      margin: 1rem 0 0;
+      padding: 0.8rem 1rem;
+      border-radius: 12px;
+      font-size: 0.92rem;
+    }
+
+    .error {
+      border: 1px solid rgba(255, 159, 159, 0.45);
+      background: rgba(255, 99, 99, 0.1);
+      color: var(--danger);
+      font-weight: 700;
+    }
+
+    .status {
+      border: 1px solid rgba(86, 242, 160, 0.4);
+      background: rgba(31, 191, 107, 0.1);
+      color: var(--green-bright);
+      font-weight: 700;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-block-start: 1.25rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-block-size: 2.9rem;
+      padding: 0.6rem 1.1rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      font: inherit;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 160ms ease, border-color 160ms ease;
+    }
+
+    .btn:hover {
+      background: rgba(86, 242, 160, 0.12);
+    }
+
+    .btn:focus-visible {
+      outline: 3px solid var(--green-bright);
+      outline-offset: 2px;
+    }
+
+    .btn--primary {
+      border-color: transparent;
+      background: var(--green-bright);
+      color: #04140c;
+    }
+
+    .btn--primary:hover {
+      background: #80f6bb;
+    }
+
+    .notes {
+      margin-block-start: 1.5rem;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .notes ul {
+      margin: 0.4rem 0 0;
+      padding-inline-start: 1.2rem;
+    }
+
+    .notes li {
+      margin-block-start: 0.25rem;
+    }
+
+    .site-foot {
+      padding-block: 1.5rem;
+      border-block-start: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    .site-foot .wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .site-foot a {
+      color: var(--muted);
+      text-decoration: none;
+      border-block-end: 1px solid transparent;
+    }
+
+    .site-foot a:hover,
+    .site-foot a:focus-visible {
+      color: var(--green-bright);
+      border-block-end-color: currentColor;
+    }
+
+    @media (min-width: 760px) {
+      .table-head {
+        display: grid;
+        grid-template-columns: 4.5rem minmax(0, 1fr) 8.5rem 8.5rem;
+        gap: 0.75rem;
+        padding: 0 1rem 0.5rem;
+        color: var(--muted);
+        font-size: 0.68rem;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .slot-row {
+        grid-template-columns: 4.5rem minmax(0, 1fr) 8.5rem 8.5rem;
+        align-items: end;
+      }
+
+      .slot-label {
+        padding-block-end: 0.65rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-head">
+    <div class="wrap">
+      <a class="brand" href="index.html">
+        <img src="assets/etna-original-drawing.png?v=2" alt="" width="840" height="530">
+        <span>Radio MonteVerde</span>
+      </a>
+      <span class="tag">Strumento locale</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">Radio MonteVerde · redazione</p>
+      <h1 id="page-title">Bozza locale del palinsesto <span>— non collegata alla messa in onda</span></h1>
+      <p>Prototipo pubblico senza account, senza password e senza server: nessun dato viene inviato in rete. Le modifiche restano nel browser che stai usando.</p>
+      <p class="banner">Bozza locale del palinsesto — non collegata alla messa in onda.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="editor-title">
+      <h2 id="editor-title">Sette fasce della giornata</h2>
+
+      <form id="scheduleForm" novalidate>
+        <div class="table-head" aria-hidden="true">
+          <span>Fascia</span>
+          <span>Titolo</span>
+          <span>Inizio</span>
+          <span>Fine</span>
+        </div>
+
+        <div id="slotRows" class="slot-rows"></div>
+
+        <p id="errorBox" class="error" role="alert" hidden></p>
+        <p id="statusBox" class="status" role="status" aria-live="polite" hidden></p>
+
+        <div class="actions">
+          <button type="submit" class="btn btn--primary">Salva nel browser</button>
+          <button type="button" id="exportButton" class="btn">Esporta JSON</button>
+          <button type="button" id="restoreButton" class="btn">Ripristina predefiniti</button>
+          <a class="btn" href="index.html">Torna al sito</a>
+        </div>
+      </form>
+
+      <div class="notes">
+        <p>Regole di validazione: sette fasce, titoli non vuoti fino a 80 caratteri, prima fascia alle 00:00, orari in ordine, ogni fine uguale all'inizio della fascia successiva e ultima fine alle 00:00.</p>
+        <ul>
+          <li>Il salvataggio usa solo la chiave <strong>rmv.schedule.v1</strong> del localStorage di questo browser.</li>
+          <li>I titoli vengono mostrati sul sito come testo semplice, mai come HTML.</li>
+          <li>L'esportazione scarica un file JSON locale: nessun invio a servizi esterni.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <span>Radio MonteVerde — prototipo locale</span>
+      <a href="index.html">Torna alla home del sito</a>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const STORAGE_KEY = "rmv.schedule.v1";
+      const SLOT_COUNT = 7;
+      const TITLE_MAX = 80;
+      const TIME_PATTERN = /^([01]\d|2[0-3]):([0-5]\d)$/;
+
+      const DEFAULT_SLOTS = [
+        { title: "Lorem ipsum", start: "00:00", end: "06:00" },
+        { title: "Lorem ipsum dolor", start: "06:00", end: "09:00" },
+        { title: "Lorem ipsum sit", start: "09:00", end: "12:00" },
+        { title: "Lorem ipsum amet", start: "12:00", end: "15:00" },
+        { title: "Lorem ipsum dolor sit", start: "15:00", end: "18:00" },
+        { title: "Lorem ipsum adipiscing", start: "18:00", end: "21:00" },
+        { title: "Lorem ipsum elit", start: "21:00", end: "00:00" }
+      ];
+
+      const form = document.getElementById("scheduleForm");
+      const rowsHost = document.getElementById("slotRows");
+      const errorBox = document.getElementById("errorBox");
+      const statusBox = document.getElementById("statusBox");
+      const exportButton = document.getElementById("exportButton");
+      const restoreButton = document.getElementById("restoreButton");
+
+      function normalizeTime(value) {
+        if (typeof value !== "string") return null;
+        const match = TIME_PATTERN.exec(value.trim());
+        return match ? `${match[1]}:${match[2]}` : null;
+      }
+
+      function validatePlan(input) {
+        if (!input || typeof input !== "object") {
+          return { ok: false, error: "Dati non validi: manca l'oggetto del palinsesto." };
+        }
+        if (input.version !== 1) {
+          return { ok: false, error: "Versione non supportata: serve la versione 1." };
+        }
+        if (!Array.isArray(input.slots)) {
+          return { ok: false, error: "Dati non validi: manca l'elenco delle fasce." };
+        }
+        if (input.slots.length !== SLOT_COUNT) {
+          return { ok: false, error: `Servono esattamente ${SLOT_COUNT} fasce: trovate ${input.slots.length}.` };
+        }
+
+        const slots = [];
+
+        for (let index = 0; index < input.slots.length; index += 1) {
+          const raw = input.slots[index];
+          const label = `Fascia ${index + 1}`;
+
+          if (!raw || typeof raw !== "object") {
+            return { ok: false, error: `${label}: dati mancanti.` };
+          }
+
+          const title = typeof raw.title === "string" ? raw.title.trim() : "";
+          if (!title) {
+            return { ok: false, error: `${label}: inserisci un titolo.` };
+          }
+          if (title.length > TITLE_MAX) {
+            return { ok: false, error: `${label}: il titolo supera gli ${TITLE_MAX} caratteri.` };
+          }
+
+          const start = normalizeTime(raw.start);
+          const end = normalizeTime(raw.end);
+          if (!start) {
+            return { ok: false, error: `${label}: inserisci un orario di inizio valido (HH:MM).` };
+          }
+          if (!end) {
+            return { ok: false, error: `${label}: inserisci un orario di fine valido (HH:MM).` };
+          }
+
+          slots.push({ title, start, end });
+        }
+
+        if (slots[0].start !== "00:00") {
+          return { ok: false, error: `Fascia 1: l'inizio deve essere 00:00 (attuale ${slots[0].start}).` };
+        }
+
+        for (let index = 0; index < slots.length - 1; index += 1) {
+          if (slots[index].start >= slots[index + 1].start) {
+            return {
+              ok: false,
+              error: `Fascia ${index + 2}: l'inizio (${slots[index + 1].start}) deve venire dopo l'inizio della fascia ${index + 1} (${slots[index].start}).`
+            };
+          }
+          if (slots[index].end !== slots[index + 1].start) {
+            return {
+              ok: false,
+              error: `Fascia ${index + 1}: la fine (${slots[index].end}) deve coincidere con l'inizio della fascia ${index + 2} (${slots[index + 1].start}).`
+            };
+          }
+        }
+
+        const last = slots[slots.length - 1];
+        if (last.end !== "00:00") {
+          return { ok: false, error: `Fascia ${slots.length}: la fine deve essere 00:00 (attuale ${last.end}).` };
+        }
+
+        return { ok: true, plan: { version: 1, slots } };
+      }
+
+      function buildField(index, field, labelText, value, type, extra) {
+        const wrapper = document.createElement("div");
+        wrapper.className = "field";
+
+        const label = document.createElement("label");
+        label.setAttribute("for", `slot-${index}-${field}`);
+        label.textContent = labelText;
+
+        const input = document.createElement("input");
+        input.id = `slot-${index}-${field}`;
+        input.name = `slot-${index}-${field}`;
+        input.type = type;
+        input.value = value;
+        input.dataset.field = field;
+        Object.keys(extra || {}).forEach((key) => {
+          input.setAttribute(key, extra[key]);
+        });
+
+        wrapper.appendChild(label);
+        wrapper.appendChild(input);
+        return wrapper;
+      }
+
+      function renderRows(slots) {
+        rowsHost.textContent = "";
+
+        slots.forEach((slot, index) => {
+          const row = document.createElement("div");
+          row.className = "slot-row";
+          row.dataset.index = String(index);
+
+          const rowLabel = document.createElement("p");
+          rowLabel.className = "slot-label";
+          rowLabel.textContent = String(index + 1).padStart(2, "0");
+          row.appendChild(rowLabel);
+
+          row.appendChild(buildField(index, "title", `Titolo fascia ${index + 1}`, slot.title, "text", {
+            maxlength: String(TITLE_MAX),
+            autocomplete: "off",
+            spellcheck: "false"
+          }));
+
+          row.appendChild(buildField(index, "start", `Inizio fascia ${index + 1}`, slot.start, "time", {
+            step: "60",
+            required: ""
+          }));
+
+          row.appendChild(buildField(index, "end", `Fine fascia ${index + 1}`, slot.end, "time", {
+            step: "60",
+            required: ""
+          }));
+
+          rowsHost.appendChild(row);
+        });
+      }
+
+      function collectPlan() {
+        const rows = Array.from(rowsHost.querySelectorAll(".slot-row"));
+
+        return {
+          version: 1,
+          slots: rows.map((row) => {
+            const titleInput = row.querySelector('input[data-field="title"]');
+            const startInput = row.querySelector('input[data-field="start"]');
+            const endInput = row.querySelector('input[data-field="end"]');
+
+            return {
+              title: titleInput ? titleInput.value : "",
+              start: startInput ? startInput.value : "",
+              end: endInput ? endInput.value : ""
+            };
+          })
+        };
+      }
+
+      function hideMessages() {
+        errorBox.hidden = true;
+        errorBox.textContent = "";
+        statusBox.hidden = true;
+        statusBox.textContent = "";
+      }
+
+      function showError(message) {
+        statusBox.hidden = true;
+        statusBox.textContent = "";
+        errorBox.textContent = message;
+        errorBox.hidden = false;
+        errorBox.focus?.();
+      }
+
+      function showStatus(message) {
+        errorBox.hidden = true;
+        errorBox.textContent = "";
+        statusBox.textContent = message;
+        statusBox.hidden = false;
+      }
+
+      function copyDefaults() {
+        return DEFAULT_SLOTS.map((slot) => ({ title: slot.title, start: slot.start, end: slot.end }));
+      }
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        hideMessages();
+
+        const result = validatePlan(collectPlan());
+        if (!result.ok) {
+          showError(`${result.error} I dati già salvati nel browser non sono stati modificati.`);
+          return;
+        }
+
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(result.plan));
+          showStatus("Salvato solo nel browser (localStorage, chiave rmv.schedule.v1): nessun dato inviato a un server.");
+        } catch (error) {
+          showError("Salvataggio non riuscito: questo browser ha bloccato localStorage. I dati salvati in precedenza sono intatti; puoi esportare il JSON.");
+        }
+      });
+
+      exportButton.addEventListener("click", () => {
+        hideMessages();
+
+        const result = validatePlan(collectPlan());
+        if (!result.ok) {
+          showError(`${result.error} L'esportazione non è stata avviata.`);
+          return;
+        }
+
+        try {
+          const blob = new Blob([JSON.stringify(result.plan, null, 2)], { type: "application/json" });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement("a");
+          link.href = url;
+          link.download = "rmv.schedule.v1.json";
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+          window.setTimeout(() => URL.revokeObjectURL(url), 0);
+          showStatus("JSON valido esportato come download locale. Nessun dato inviato in rete.");
+        } catch (error) {
+          showError("Esportazione non riuscita in questo browser. Controlla le fasce e riprova.");
+        }
+      });
+
+      restoreButton.addEventListener("click", () => {
+        hideMessages();
+
+        const defaults = copyDefaults();
+        renderRows(defaults);
+
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ version: 1, slots: defaults }));
+          showStatus("Predefiniti ripristinati e salvati solo nel browser (localStorage, chiave rmv.schedule.v1). Nessun dato inviato a un server.");
+        } catch (error) {
+          showError("Predefiniti ripristinati nel modulo, ma il browser ha bloccato il salvataggio locale: esporta il JSON se vuoi conservarli.");
+        }
+      });
+
+      function loadInitialSlots() {
+        let slots = copyDefaults();
+        let notice = "";
+
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            let parsed = null;
+            try {
+              parsed = JSON.parse(raw);
+            } catch (error) {
+              parsed = null;
+            }
+
+            const result = validatePlan(parsed);
+            if (result.ok) {
+              slots = result.plan.slots;
+            } else {
+              notice = "Il salvataggio locale non è valido: sono mostrati i predefiniti. Salva per sostituirlo.";
+            }
+          }
+        } catch (error) {
+          notice = "localStorage non disponibile in questo browser: puoi modificare ed esportare il JSON, ma il salvataggio locale non funziona.";
+        }
+
+        renderRows(slots);
+        if (notice) showError(notice);
+      }
+
+      loadInitialSlots();
+    })();
+  </script>
+</body>
+</html>
