@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="mobile-nav.css">
   <link rel="stylesheet" href="mobile-design.css">
-  <link rel="stylesheet" href="timeline.css">
+  <link rel="stylesheet" href="timeline.css?v=2">
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -56,7 +56,8 @@
   </div>
 
   <main id="contenuto">
-    <section id="home" class="hero" aria-labelledby="hero-title">
+    <section id="home" class="hero scene" aria-labelledby="hero-title">
+      <div class="scene__inner hero-scene__inner">
       <div class="hero-masthead">
         <img src="assets/etna-original-drawing.png?v=2" alt="" width="840" height="530">
         <span>Radio MonteVerde</span>
@@ -89,9 +90,11 @@
       </div>
 
       <p class="hero-scroll" aria-hidden="true">Scorri per il player <span>↓</span></p>
+      </div>
     </section>
 
-    <section id="player" class="player-stage" aria-labelledby="player-title">
+    <section id="player" class="player-stage scene" aria-labelledby="player-title">
+      <div class="scene__inner">
       <div class="container">
         <div class="player-stage__heading">
           <p class="eyebrow">In diretta</p>
@@ -148,10 +151,11 @@
           </div>
         </div>
       </div>
+      </div>
     </section>
 
-    <section id="identita" class="section" aria-labelledby="identita-title">
-      <div class="container identity-grid">
+    <section id="identita" class="section scene" aria-labelledby="identita-title">
+      <div class="scene__inner container identity-grid">
         <div class="identity-art" aria-hidden="true">
           <img class="identity-art__image" src="assets/sicilia-coast-identity-v1.png" alt="">
           <div class="mountain-scene">
@@ -179,45 +183,58 @@
               <li><a href="#tappa-oggi">Oggi</a></li>
             </ol>
           </nav>
-          <ol class="timeline" aria-label="Tappe di Radio MonteVerde">
-            <li class="timeline__stop" id="tappa-1975">
-              <span class="timeline__dot" aria-hidden="true"></span>
-              <article class="timeline__card">
-                <h3 class="timeline__era">1975</h3>
-                <p>Radio Monteverde nasce a Catania nel 1975 per un’idea di Salvo Di Grazia. Prettamente si dedica alla musica partenopea, ma accoglie anche brani di musica pop-rock.</p>
-              </article>
-            </li>
-            <li class="timeline__stop" id="tappa-anni-80">
-              <span class="timeline__dot" aria-hidden="true"></span>
-              <article class="timeline__card">
-                <h3 class="timeline__era">Anni ’80</h3>
-                <p>Con gli anni si evolve: nel palinsesto rimangono due programmi di musica partenopea e si aggiunge un programma di musica siciliana. Il resto è dedicato alla musica pop-rock italiana e internazionale.</p>
-                <p>All’inizio degli anni ’80 entro a far parte dello staff e vi rimango fino al 1990 circa.</p>
-              </article>
-            </li>
-            <li class="timeline__stop" id="tappa-1990">
-              <span class="timeline__dot" aria-hidden="true"></span>
-              <article class="timeline__card">
-                <h3 class="timeline__era">1990 circa</h3>
-                <p>Radio Monteverde per noi significava famiglia, casa, amicizia: comprendeva tutto.</p>
-              </article>
-            </li>
-            <li class="timeline__stop" id="tappa-oggi">
-              <span class="timeline__dot" aria-hidden="true"></span>
-              <article class="timeline__card">
-                <h3 class="timeline__era">Nuova web radio / oggi</h3>
-                <p>Ecco perché, lo scorso anno, nel cinquantesimo anniversario, ho avuto l’idea di creare una webradio con lo stesso nome. La prima esperienza, per varie vicissitudini, non è stata delle migliori; ma da oggi si parte alla grande, per rimanere sempre in auge.</p>
-                <p>Non sarà una radio commerciale, ma amatoriale in tutti i sensi: si potrà ascoltare musica 24 ore su 24, senza interruzioni pubblicitarie.</p>
-                <p>Per non annullare le tradizioni della stessa radio, ci sarà uno spazio dedicato alla musica partenopea, prevalentemente nella fascia oraria dopo le 23:30.</p>
-                <p>Radio Monteverde nasce proprio per lo stesso scopo che Salvo Di Grazia aveva negli anni ’70: far divertire e rilassare le persone con la musica.</p>
-              </article>
-            </li>
-          </ol>
         </div>
       </div>
     </section>
 
-    <section id="whatsapp" class="section whatsapp-section" aria-labelledby="whatsapp-title">
+    <div class="timeline-scenes" aria-label="Tappe di Radio MonteVerde">
+      <section class="timeline__stop scene" id="tappa-1975" aria-labelledby="tappa-1975-title">
+        <div class="scene__inner timeline-scene__inner">
+          <span class="timeline__dot" aria-hidden="true"></span>
+          <article class="timeline__card">
+            <p class="eyebrow timeline__eyebrow">Pillole di ricordi</p>
+            <h3 class="timeline__era" id="tappa-1975-title">1975</h3>
+            <p>Radio Monteverde nasce a Catania nel 1975 per un’idea di Salvo Di Grazia. Prettamente si dedica alla musica partenopea, ma accoglie anche brani di musica pop-rock.</p>
+          </article>
+        </div>
+      </section>
+      <section class="timeline__stop scene" id="tappa-anni-80" aria-labelledby="tappa-anni-80-title">
+        <div class="scene__inner timeline-scene__inner">
+          <span class="timeline__dot" aria-hidden="true"></span>
+          <article class="timeline__card">
+            <p class="eyebrow timeline__eyebrow">Pillole di ricordi</p>
+            <h3 class="timeline__era" id="tappa-anni-80-title">Anni ’80</h3>
+            <p>Con gli anni si evolve: nel palinsesto rimangono due programmi di musica partenopea e si aggiunge un programma di musica siciliana. Il resto è dedicato alla musica pop-rock italiana e internazionale.</p>
+            <p>All’inizio degli anni ’80 entro a far parte dello staff e vi rimango fino al 1990 circa.</p>
+          </article>
+        </div>
+      </section>
+      <section class="timeline__stop scene" id="tappa-1990" aria-labelledby="tappa-1990-title">
+        <div class="scene__inner timeline-scene__inner">
+          <span class="timeline__dot" aria-hidden="true"></span>
+          <article class="timeline__card">
+            <p class="eyebrow timeline__eyebrow">Pillole di ricordi</p>
+            <h3 class="timeline__era" id="tappa-1990-title">1990 circa</h3>
+            <p>Radio Monteverde per noi significava famiglia, casa, amicizia: comprendeva tutto.</p>
+          </article>
+        </div>
+      </section>
+      <section class="timeline__stop scene" id="tappa-oggi" aria-labelledby="tappa-oggi-title">
+        <div class="scene__inner timeline-scene__inner">
+          <span class="timeline__dot" aria-hidden="true"></span>
+          <article class="timeline__card">
+            <p class="eyebrow timeline__eyebrow">Pillole di ricordi</p>
+            <h3 class="timeline__era" id="tappa-oggi-title">Nuova web radio / oggi</h3>
+            <p>Ecco perché, lo scorso anno, nel cinquantesimo anniversario, ho avuto l’idea di creare una webradio con lo stesso nome. La prima esperienza, per varie vicissitudini, non è stata delle migliori; ma da oggi si parte alla grande, per rimanere sempre in auge.</p>
+            <p>Non sarà una radio commerciale, ma amatoriale in tutti i sensi: si potrà ascoltare musica 24 ore su 24, senza interruzioni pubblicitarie.</p>
+            <p>Per non annullare le tradizioni della stessa radio, ci sarà uno spazio dedicato alla musica partenopea, prevalentemente nella fascia oraria dopo le 23:30.</p>
+            <p>Radio Monteverde nasce proprio per lo stesso scopo che Salvo Di Grazia aveva negli anni ’70: far divertire e rilassare le persone con la musica.</p>
+          </article>
+        </div>
+      </section>
+    </div>
+    <section id="whatsapp" class="section whatsapp-section scene" aria-labelledby="whatsapp-title">
+      <div class="scene__inner">
       <div class="container whatsapp-layout">
         <div class="section-heading whatsapp-heading">
           <p class="eyebrow">WhatsApp</p>
@@ -234,46 +251,44 @@
           </div>
           <div class="whatsapp-card__body">
             <h3 id="whatsapp-card-title">Contatto WhatsApp</h3>
-            <p>Il contatto WhatsApp non è ancora configurato: nessun numero è impostato e nessun messaggio viene inviato.</p>
-            <button class="contact-cta" type="button" disabled aria-disabled="true">
-              <span>WhatsApp</span>
-              <span class="contact-cta__note">Numero da configurare</span>
-            </button>
+            <p>Scrivici su WhatsApp al numero <a href="https://wa.me/393513290974">+39 3513290974</a>.</p>
+            <a class="contact-cta" href="https://wa.me/393513290974" target="_blank" rel="noopener noreferrer">
+              <span>Scrivici su WhatsApp</span>
+            </a>
           </div>
         </article>
       </div>
+      </div>
     </section>
 
-    <section id="contatti" class="section section--tight" aria-labelledby="contatti-title">
+    <section id="contatti" class="section section--tight scene" aria-labelledby="contatti-title">
+      <div class="scene__inner">
       <div class="container">
         <div class="section-heading">
           <p class="eyebrow">06 · Contatti</p>
           <h2 id="contatti-title">Contatti e social</h2>
-          <p>Aree da completare prima di una pubblicazione reale. Nessun indirizzo, link o account è stato impostato in questo mockup.</p>
+          <p>Seguici sui social o scrivici: la musica continua anche fuori dalla radio.</p>
         </div>
 
         <div class="contact-grid">
           <article class="contact-card">
             <h3>Scrivici</h3>
-            <p><span class="placeholder">E-mail <span>da definire</span></span></p>
-            <p><span class="placeholder">Telefono <span>da definire</span></span></p>
+            <p><a href="mailto:Webradiomonteverde@gmail.com">Webradiomonteverde@gmail.com</a></p>
           </article>
           <article class="contact-card">
             <h3>Social</h3>
             <ul class="social-list">
-              <li><span class="social-placeholder">Instagram <small>URL da definire</small></span></li>
-              <li><span class="social-placeholder">Facebook <small>URL da definire</small></span></li>
-              <li><span class="social-placeholder">TikTok <small>URL da definire</small></span></li>
-              <li><span class="social-placeholder">YouTube <small>URL da definire</small></span></li>
+              <li><a href="https://www.instagram.com/radio.monteverde?lqvp=MTNycjVnMTdiNnNpMQ==" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+              <li><a href="https://www.facebook.com/share/1CrGhaDXv9/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+              <li><a href="https://www.tiktok.com/@webradiomonteverde?_r=1&amp;_t=ZN-9CO1O0DWjji" target="_blank" rel="noopener noreferrer">TikTok</a></li>
+              <li><a href="https://youtube.com/@nucciomarza66?si=FxSNSbZPQ9fsxj5X" target="_blank" rel="noopener noreferrer">YouTube</a></li>
             </ul>
           </article>
         </div>
 
-        <!-- FUTURA INTEGRAZIONE · contatti e social URL: inserire solo link reali verificati, senza credenziali o token. -->
+      </div>
       </div>
     </section>
-  </main>
-
   <footer class="site-footer">
     <div class="container footer-inner">
       <a class="footer-brand" href="#home" aria-label="Radio MonteVerde, torna alla Home">
@@ -285,9 +300,10 @@
         <a href="#player">Ascolta</a>
         <a href="#whatsapp">WhatsApp</a>
       </nav>
-      <p class="footer-note">Anteprima del sito</p>
+      <p class="footer-note">Prove tecniche di trasmissione</p>
     </div>
   </footer>
+  </main>
   <a class="mobile-listen-fab" href="#player" aria-label="Vai alla sezione ascolta"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>Ascolta</a>
 </body>
 </html>

@@ -350,3 +350,66 @@
     transition: none;
   }
 }
+
+/* Feed timeline: layout a scorrimento a sezioni */
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+}
+
+#contenuto {
+  height: 100vh;
+  height: 100dvh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scroll-snap-type: y mandatory;
+}
+
+.timeline-scenes {
+  display: contents;
+}
+
+#contenuto > .site-footer {
+  scroll-snap-align: end;
+}
+
+#contenuto .scene {
+  height: 100%;
+  min-height: 100%;
+  box-sizing: border-box;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+/* Le tappe usano una sola colonna esterna; il nodo e la scheda condividono
+   la larghezza disponibile all'interno della scena. */
+#contenuto .timeline__stop {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(2rem, 6vh, 4rem) 1rem;
+}
+
+#contenuto .timeline-scene__inner {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+  width: min(100%, 44rem);
+  padding: 1rem 0 7rem;
+  box-sizing: border-box;
+}
+
+.scene__inner {
+  max-height: 100%;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #contenuto {
+    scroll-behavior: auto;
+  }
+}
