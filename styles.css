@@ -1273,69 +1273,6 @@ body.is-playing .hero-wave span {
   font-size: 0.92rem;
 }
 
-/* Palinsesto */
-.schedule-list {
-  display: grid;
-  gap: 0.8rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.schedule-item {
-  position: relative;
-  display: grid;
-  gap: 0.35rem 1.5rem;
-  padding: 1.2rem 1.35rem;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  background: rgba(11, 22, 15, 0.72);
-  transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
-}
-
-.schedule-time {
-  color: var(--green-bright);
-  font-variant-numeric: tabular-nums;
-  font-weight: 800;
-}
-
-.schedule-time span[aria-hidden="true"] {
-  margin-inline: 0.35rem;
-}
-
-.schedule-copy p {
-  margin: 0.4rem 0 0;
-  color: var(--muted);
-  font-size: 0.92rem;
-}
-
-.schedule-item.is-current {
-  border-color: var(--green-bright);
-  background: linear-gradient(90deg, rgba(31, 191, 107, 0.2), rgba(11, 22, 15, 0.9));
-}
-
-.schedule-item.is-current::before {
-  content: "";
-  position: absolute;
-  inset-block: 12px;
-  inset-inline-start: 0;
-  inline-size: 3px;
-  border-radius: 3px;
-  background: var(--green-bright);
-}
-
-.current-badge {
-  justify-self: start;
-  padding: 0.3rem 0.65rem;
-  border-radius: 999px;
-  background: var(--green-bright);
-  color: #04140c;
-  font-size: 0.66rem;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
 /* Identità */
 .identity-grid {
   display: grid;
@@ -1602,17 +1539,6 @@ body.is-playing .hero-wave span {
 }
 
 /* Adattamenti responsive */
-@media (min-width: 700px) {
-  .schedule-item {
-    grid-template-columns: 170px minmax(0, 1fr) auto;
-    align-items: center;
-  }
-
-  .current-badge {
-    justify-self: end;
-  }
-}
-
 @media (min-width: 761px) {
   .site-nav {
     display: block;

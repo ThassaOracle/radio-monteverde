@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="mobile-nav.css">
   <link rel="stylesheet" href="mobile-design.css">
+  <link rel="stylesheet" href="timeline.css">
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -28,7 +29,6 @@
     <ul class="scene-nav__list">
       <li><a class="scene-nav__link is-active" href="#home" aria-current="location" aria-label="Vai alla scena Home"><span class="scene-nav__label">Home</span></a></li>
       <li><a class="scene-nav__link" href="#player" aria-label="Vai alla scena Ascolta"><span class="scene-nav__label">Ascolta</span></a></li>
-      <li><a class="scene-nav__link" href="#palinsesto" aria-label="Vai alla scena Palinsesto"><span class="scene-nav__label">Palinsesto</span></a></li>
       <li><a class="scene-nav__link" href="#identita" aria-label="Vai alla scena Identità"><span class="scene-nav__label">Identità</span></a></li>
       <li><a class="scene-nav__link" href="#whatsapp" aria-label="Vai alla scena WhatsApp"><span class="scene-nav__label">WhatsApp</span></a></li>
       <li><a class="scene-nav__link" href="#contatti" aria-label="Vai alla scena Contatti"><span class="scene-nav__label">Contatti</span></a></li>
@@ -84,7 +84,6 @@
           <p class="lead">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
           <div class="hero-actions">
             <a class="button button--primary" href="#player">Ascolta l'anteprima</a>
-            <a class="button button--ghost" href="#palinsesto">Vedi il palinsesto</a>
           </div>
         </div>
       </div>
@@ -151,54 +150,6 @@
       </div>
     </section>
 
-    <section id="palinsesto" class="section" aria-labelledby="palinsesto-title">
-      <div class="container">
-        <div class="section-heading">
-          <p class="eyebrow">04 · Programmazione</p>
-          <h2 id="palinsesto-title">Palinsesto</h2>
-          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-        </div>
-
-        <ol class="schedule-list">
-          <li class="schedule-item" data-start="00:00" data-end="06:00">
-            <div class="schedule-time"><time datetime="00:00">00:00</time><span aria-hidden="true">–</span><span class="sr-only">alle</span><time datetime="06:00">06:00</time></div>
-            <div class="schedule-copy"><h3 class="schedule-title">Lorem ipsum</h3><p>Lorem ipsum dolor sit amet.</p></div>
-            <span class="current-badge" hidden>Ora · demo</span>
-          </li>
-          <li class="schedule-item" data-start="06:00" data-end="09:00">
-            <div class="schedule-time"><time datetime="06:00">06:00</time><span aria-hidden="true">–</span><span class="sr-only">alle</span><time datetime="09:00">09:00</time></div>
-            <div class="schedule-copy"><h3 class="schedule-title">Lorem ipsum dolor</h3><p>Lorem ipsum dolor sit amet.</p></div>
-            <span class="current-badge" hidden>Ora · demo</span>
-          </li>
-          <li class="schedule-item" data-start="09:00" data-end="12:00">
-            <div class="schedule-time"><time datetime="09:00">09:00</time><span aria-hidden="true">–</span><span class="sr-only">alle</span><time datetime="12:00">12:00</time></div>
-            <div class="schedule-copy"><h3 class="schedule-title">Lorem ipsum sit</h3><p>Lorem ipsum dolor sit amet.</p></div>
-            <span class="current-badge" hidden>Ora · demo</span>
-          </li>
-          <li class="schedule-item" data-start="12:00" data-end="15:00">
-            <div class="schedule-time"><time datetime="12:00">12:00</time><span aria-hidden="true">–</span><span class="sr-only">alle</span><time datetime="15:00">15:00</time></div>
-            <div class="schedule-copy"><h3 class="schedule-title">Lorem ipsum amet</h3><p>Lorem ipsum dolor sit amet.</p></div>
-            <span class="current-badge" hidden>Ora · demo</span>
-          </li>
-          <li class="schedule-item" data-start="15:00" data-end="18:00">
-            <div class="schedule-time"><time datetime="15:00">15:00</time><span aria-hidden="true">–</span><span class="sr-only">alle</span><time datetime="18:00">18:00</time></div>
-            <div class="schedule-copy"><h3 class="schedule-title">Lorem ipsum dolor sit</h3><p>Lorem ipsum dolor sit amet.</p></div>
-            <span class="current-badge" hidden>Ora · demo</span>
-          </li>
-          <li class="schedule-item" data-start="18:00" data-end="21:00">
-            <div class="schedule-time"><time datetime="18:00">18:00</time><span aria-hidden="true">–</span><span class="sr-only">alle</span><time datetime="21:00">21:00</time></div>
-            <div class="schedule-copy"><h3 class="schedule-title">Lorem ipsum adipiscing</h3><p>Lorem ipsum dolor sit amet.</p></div>
-            <span class="current-badge" hidden>Ora · demo</span>
-          </li>
-          <li class="schedule-item" data-start="21:00" data-end="00:00">
-            <div class="schedule-time"><time datetime="21:00">21:00</time><span aria-hidden="true">–</span><span class="sr-only">alle</span><time datetime="00:00">00:00</time></div>
-            <div class="schedule-copy"><h3 class="schedule-title">Lorem ipsum elit</h3><p>Lorem ipsum dolor sit amet.</p></div>
-            <span class="current-badge" hidden>Ora · demo</span>
-          </li>
-        </ol>
-      </div>
-    </section>
-
     <section id="identita" class="section" aria-labelledby="identita-title">
       <div class="container identity-grid">
         <div class="identity-art" aria-hidden="true">
@@ -207,18 +158,61 @@
             <span class="ridge ridge--back"></span>
             <span class="ridge ridge--front"></span>
           </div>
+          <div class="timewheel">
+            <span class="timewheel__ring timewheel__ring--outer"></span>
+            <span class="timewheel__ring timewheel__ring--inner"></span>
+            <span class="timewheel__spoke timewheel__spoke--a"></span>
+            <span class="timewheel__spoke timewheel__spoke--b"></span>
+            <span class="timewheel__spoke timewheel__spoke--c"></span>
+            <span class="timewheel__spoke timewheel__spoke--d"></span>
+            <span class="timewheel__hub"></span>
+          </div>
         </div>
         <div class="identity-copy">
           <p class="eyebrow">05 · Identità</p>
           <h2 id="identita-title">Pillole di ricordi</h2>
-          <p>Radio Monteverde nasce a Catania nel 1975 per un’idea di Salvo Di Grazia. Prettamente si dedica alla musica partenopea, ma accoglie anche brani di musica pop-rock.</p>
-          <p>Con gli anni si evolve: nel palinsesto rimangono due programmi di musica partenopea e si aggiunge un programma di musica siciliana. Il resto è dedicato alla musica pop-rock italiana e internazionale.</p>
-          <p>All’inizio degli anni ’80 entro a far parte dello staff e vi rimango fino al 1990 circa.</p>
-          <p>Radio Monteverde per noi significava famiglia, casa, amicizia: comprendeva tutto.</p>
-          <p>Ecco perché, lo scorso anno, nel cinquantesimo anniversario, ho avuto l’idea di creare una webradio con lo stesso nome. La prima esperienza, per varie vicissitudini, non è stata delle migliori; ma da oggi si parte alla grande, per rimanere sempre in auge.</p>
-          <p>Non sarà una radio commerciale, ma amatoriale in tutti i sensi: si potrà ascoltare musica 24 ore su 24, senza interruzioni pubblicitarie.</p>
-          <p>Per non annullare le tradizioni della stessa radio, ci sarà uno spazio dedicato alla musica partenopea, prevalentemente nella fascia oraria dopo le 23:30.</p>
-          <p>Radio Monteverde nasce proprio per lo stesso scopo che Salvo Di Grazia aveva negli anni ’70: far divertire e rilassare le persone con la musica.</p>
+          <nav class="timewheel-nav" aria-label="Tappe del racconto">
+            <ol>
+              <li><a href="#tappa-1975">1975</a></li>
+              <li><a href="#tappa-anni-80">Anni ’80</a></li>
+              <li><a href="#tappa-1990">1990 circa</a></li>
+              <li><a href="#tappa-oggi">Oggi</a></li>
+            </ol>
+          </nav>
+          <ol class="timeline" aria-label="Tappe di Radio MonteVerde">
+            <li class="timeline__stop" id="tappa-1975">
+              <span class="timeline__dot" aria-hidden="true"></span>
+              <article class="timeline__card">
+                <h3 class="timeline__era">1975</h3>
+                <p>Radio Monteverde nasce a Catania nel 1975 per un’idea di Salvo Di Grazia. Prettamente si dedica alla musica partenopea, ma accoglie anche brani di musica pop-rock.</p>
+              </article>
+            </li>
+            <li class="timeline__stop" id="tappa-anni-80">
+              <span class="timeline__dot" aria-hidden="true"></span>
+              <article class="timeline__card">
+                <h3 class="timeline__era">Anni ’80</h3>
+                <p>Con gli anni si evolve: nel palinsesto rimangono due programmi di musica partenopea e si aggiunge un programma di musica siciliana. Il resto è dedicato alla musica pop-rock italiana e internazionale.</p>
+                <p>All’inizio degli anni ’80 entro a far parte dello staff e vi rimango fino al 1990 circa.</p>
+              </article>
+            </li>
+            <li class="timeline__stop" id="tappa-1990">
+              <span class="timeline__dot" aria-hidden="true"></span>
+              <article class="timeline__card">
+                <h3 class="timeline__era">1990 circa</h3>
+                <p>Radio Monteverde per noi significava famiglia, casa, amicizia: comprendeva tutto.</p>
+              </article>
+            </li>
+            <li class="timeline__stop" id="tappa-oggi">
+              <span class="timeline__dot" aria-hidden="true"></span>
+              <article class="timeline__card">
+                <h3 class="timeline__era">Nuova web radio / oggi</h3>
+                <p>Ecco perché, lo scorso anno, nel cinquantesimo anniversario, ho avuto l’idea di creare una webradio con lo stesso nome. La prima esperienza, per varie vicissitudini, non è stata delle migliori; ma da oggi si parte alla grande, per rimanere sempre in auge.</p>
+                <p>Non sarà una radio commerciale, ma amatoriale in tutti i sensi: si potrà ascoltare musica 24 ore su 24, senza interruzioni pubblicitarie.</p>
+                <p>Per non annullare le tradizioni della stessa radio, ci sarà uno spazio dedicato alla musica partenopea, prevalentemente nella fascia oraria dopo le 23:30.</p>
+                <p>Radio Monteverde nasce proprio per lo stesso scopo che Salvo Di Grazia aveva negli anni ’70: far divertire e rilassare le persone con la musica.</p>
+              </article>
+            </li>
+          </ol>
         </div>
       </div>
     </section>
@@ -289,9 +283,7 @@
       <nav class="footer-links" aria-label="Link rapidi del sito">
         <a href="#home">Home</a>
         <a href="#player">Ascolta</a>
-        <a href="#palinsesto">Palinsesto</a>
         <a href="#whatsapp">WhatsApp</a>
-        <a href="admin.html">Bozza palinsesto</a>
       </nav>
       <p class="footer-note">Anteprima del sito</p>
     </div>
