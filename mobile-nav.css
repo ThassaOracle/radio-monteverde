@@ -15,7 +15,7 @@
     position: fixed;
     right: 16px;
     bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-    z-index: 9999;
+    z-index: 60;
     min-width: 48px;
     min-height: 48px;
     padding: 0 16px;

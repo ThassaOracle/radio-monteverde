@@ -413,3 +413,35 @@ body {
     scroll-behavior: auto;
   }
 }
+
+/* Mobile: le scene possono crescere e lo scorrimento resta nel feed. */
+@media (max-width: 760px) {
+  #contenuto {
+    scroll-snap-type: y proximity;
+  }
+
+  #contenuto .scene {
+    height: auto;
+    min-height: 100%;
+    scroll-snap-stop: normal;
+  }
+
+  #contenuto .scene__inner {
+    max-height: none;
+    overflow: visible;
+  }
+
+  #contenuto .timeline__stop {
+    padding-block-end: calc(var(--mini-player-space) + 2.75rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  #contenuto .timeline-scene__inner {
+    padding: 1rem 0;
+  }
+}
+
+@media (max-width: 760px) and (prefers-reduced-motion: reduce) {
+  #contenuto {
+    scroll-snap-type: none;
+  }
+}

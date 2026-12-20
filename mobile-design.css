@@ -211,8 +211,25 @@
     text-shadow: none;
   }
 
-  /* Hide paused mini-player on home only */
-  body:has(.scene-nav__link[href='#home'].is-active) .mini-player:not(.is-playing) {
+  /* Avoid duplicate fixed controls on small screens. */
+  .mobile-listen-fab {
     display: none !important;
+  }
+
+  /* Keep mini-player visible as the single mobile control, with safe spacing. */
+  .mini-player {
+    inset-inline: 0.75rem;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    z-index: 70;
+  }
+
+  /* Reserve room for fixed mini-player so content remains reachable. */
+  #contenuto .scene,
+  #contenuto .timeline__stop {
+    padding-bottom: calc(var(--mini-player-space) + 2.75rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .site-footer {
+    padding-block-end: calc(var(--mini-player-space) + 3.5rem + env(safe-area-inset-bottom, 0px));
   }
 }
