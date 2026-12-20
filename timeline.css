@@ -417,13 +417,13 @@ body {
 /* Mobile: le scene possono crescere e lo scorrimento resta nel feed. */
 @media (max-width: 760px) {
   #contenuto {
-    scroll-snap-type: y proximity;
+    scroll-snap-type: y mandatory;
   }
 
   #contenuto .scene {
     height: auto;
     min-height: 100%;
-    scroll-snap-stop: normal;
+    scroll-snap-stop: always;
   }
 
   #contenuto .scene__inner {

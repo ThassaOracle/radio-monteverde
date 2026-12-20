@@ -67,7 +67,7 @@
     background: #090d0b !important;
     background-image: none !important;
     padding: 0 !important;
-    min-height: 100svh !important;
+    min-height: 100dvh !important;
     position: relative;
     overflow: hidden;
   }
@@ -87,7 +87,7 @@
     top: 0;
     left: 0;
     width: 100%;
-    height: 65svh;
+    height: 61dvh;
     z-index: 1;
   }
   .hero-photograph img {
@@ -113,8 +113,8 @@
     z-index: 2;
     display: grid;
     align-items: end;
-    min-height: 100svh;
-    padding: 48svh 24px 100px;
+    min-height: 100dvh;
+    padding: clamp(9rem, 43dvh, 26rem) 24px 100px;
   }
   .hero .hero-copy {
     width: 100%;
@@ -232,4 +232,37 @@
   .site-footer {
     padding-block-end: calc(var(--mini-player-space) + 3.5rem + env(safe-area-inset-bottom, 0px));
   }
+}
+
+@media (max-width: 760px) {
+  #contenuto .player-stage {
+    margin-block-start: 0;
+    padding-block-start: 1.5rem;
+  }
+
+  #contenuto .section {
+    padding-block-start: 2rem;
+  }
+
+  .player-deck__art {
+    inline-size: min(150px, 42vw, 22dvh);
+  }
+
+  .identity-art__image {
+    max-block-size: 34dvh;
+    object-fit: cover;
+  }
+
+  .contact-card {
+    padding: 1rem;
+  }
+
+  .social-list {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 120px), 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .social-tile { transition: none; }
+  .social-tile:hover { transform: none; }
 }
