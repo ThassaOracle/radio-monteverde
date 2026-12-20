@@ -56,9 +56,9 @@
   const demoVolume = document.getElementById("demoVolume");
 
   if (player && demoToggle && playerStatus) {
-    const STREAM_URL = "http://80.211.90.225/listen/radio_monteverde/radio.mp3";
-    const PUBLIC_URL = "http://80.211.90.225/public/radio_monteverde";
-    const NOWPLAYING_URL = "http://80.211.90.225/api/nowplaying/radio_monteverde";
+    const STREAM_URL = "https://stream.radiomonteverde.com/listen/radio_monteverde/radio.mp3";
+    const PUBLIC_URL = "https://stream.radiomonteverde.com/public/radio_monteverde";
+    const NOWPLAYING_URL = "https://stream.radiomonteverde.com/api/nowplaying/radio_monteverde";
     const NOWPLAYING_INTERVAL_MS = 60000;
     const NOWPLAYING_TIMEOUT_MS = 8000;
     const NOWPLAYING_FALLBACK = "In onda: informazioni non disponibili al momento.";
