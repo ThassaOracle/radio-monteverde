@@ -67,6 +67,109 @@
 
     let audio = null;
     let wantsPlay = false; // intenzione utente: distingue pausa manuale da buffering/attesa rete
+    const RECOVERY_WAIT_MS = 15000;
+    const STABLE_PLAYBACK_MS = 30000;
+    const MAX_RECONNECTS = 2;
+    let recoveryTimer = null;
+    let reconnects = 0;
+    let generation = 0;
+    let stableSince = null;
+    let replacingSource = false;
+
+    const clearRecovery = () => {
+      if (recoveryTimer !== null) window.clearTimeout(recoveryTimer);
+      recoveryTimer = null;
+    };
+
+    const releaseStream = () => {
+      clearRecovery();
+      generation += 1;
+      stableSince = null;
+      wantsPlay = false;
+      if (audio) {
+        audio.pause();
+        audio.removeAttribute("src");
+        audio.load();
+      }
+      syncPlayingUI(false);
+    };
+
+    const showConnectionFailure = () => {
+      releaseStream();
+      playerStatus.textContent = "";
+      const link = document.createElement("a");
+      link.href = PUBLIC_URL;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "Apri il player pubblico";
+      playerStatus.append(
+        document.createTextNode("Connessione interrotta. Premi Avvia per riprovare oppure "),
+        link, document.createTextNode(".")
+      );
+    };
+
+    const reconnectStream = () => {
+      if (!wantsPlay) return;
+      if (reconnects >= MAX_RECONNECTS) {
+        showConnectionFailure();
+        return;
+      }
+      reconnects += 1;
+      connectStream(true);
+    };
+
+    const watchProgress = () => {
+      if (!wantsPlay || recoveryTimer !== null) return;
+      const attempt = generation;
+      const previousTime = audio ? audio.currentTime : 0;
+      recoveryTimer = window.setTimeout(() => {
+        recoveryTimer = null;
+        if (!wantsPlay || attempt !== generation) return;
+        if (audio && !audio.paused && audio.currentTime > previousTime + 0.05) {
+          // Alcuni browser emettono "stalled" anche mentre il buffer continua a suonare.
+          if (stableSince === null) stableSince = Date.now();
+          if (Date.now() - stableSince >= STABLE_PLAYBACK_MS) reconnects = 0;
+          syncPlayingUI(true);
+          setStatus("In ascolto: Radio MonteVerde.");
+          watchProgress();
+        } else {
+          stableSince = null;
+          reconnectStream();
+        }
+      }, RECOVERY_WAIT_MS);
+    };
+
+    const connectStream = (recovering = false) => {
+      const media = getAudio();
+      clearRecovery();
+      const attempt = ++generation;
+      stableSince = null;
+      replacingSource = true;
+      media.pause();
+      // Ogni avvio torna alla diretta e chiude la precedente richiesta HTTP.
+      const source = new URL(STREAM_URL);
+      source.searchParams.set("reconnect", `${Date.now()}-${attempt}`);
+      media.src = source.href;
+      media.load();
+      replacingSource = false;
+      syncPlayingUI(true);
+      setStatus(recovering
+        ? `Riconnessione in corso (${reconnects}/${MAX_RECONNECTS})...`
+        : "Connessione allo stream...");
+      watchProgress();
+      const playPromise = media.play();
+      if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch((error) => {
+          if (attempt !== generation || !wantsPlay) return;
+          if (error && error.name === "NotAllowedError") {
+            releaseStream();
+            setStatus("Premi Avvia per consentire la riproduzione.");
+          } else {
+            reconnectStream();
+          }
+        });
+      }
+    };
 
     const getAudio = () => {
       if (!audio) {
@@ -120,28 +223,31 @@
     const bindAudioEvents = (media) => {
       // Gli eventi del media element sono la fonte di verità per lo stato visivo.
       media.addEventListener("playing", () => {
+        if (!wantsPlay || media.paused || replacingSource || media.readyState < 2) return;
+        if (stableSince === null) stableSince = Date.now();
         syncPlayingUI(true);
         setStatus("In ascolto: Radio MonteVerde.");
       });
 
       media.addEventListener("pause", () => {
-        syncPlayingUI(false);
-        // Se la pausa non è stata richiesta dall'utente, manteniamo un messaggio neutro.
-        if (!wantsPlay) {
-          setStatus("Riproduzione in pausa.");
-        }
+        // Rispetta anche la pausa dai controlli multimediali del dispositivo.
+        if (wantsPlay && media.paused && !replacingSource && media.currentSrc) stopPlayback();
       });
 
       media.addEventListener("waiting", () => {
         if (wantsPlay) {
+          stableSince = null;
           syncPlayingUI(true);
           setStatus("Buffering in corso...");
+          watchProgress();
         }
       });
 
       media.addEventListener("stalled", () => {
         if (wantsPlay) {
+          stableSince = null;
           setStatus("Connessione lenta: buffering in corso...");
+          watchProgress();
         }
       });
 
@@ -153,17 +259,7 @@
       });
 
       media.addEventListener("error", () => {
-        wantsPlay = false;
-        syncPlayingUI(false);
-        // Errore di rete/stream: messaggio chiaro e link pubblico come alternativa.
-        playerStatus.textContent = "";
-        const prefix = document.createTextNode("Impossibile riprodurre lo stream in questo momento. ");
-        const link = document.createElement("a");
-        link.href = PUBLIC_URL;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        link.textContent = "Apri il player pubblico";
-        playerStatus.append(prefix, link, document.createTextNode("."));
+        if (wantsPlay && !replacingSource && media.error) reconnectStream();
       });
     };
 
@@ -172,34 +268,14 @@
         showMixedContentMessage();
         return;
       }
-      const media = getAudio();
       wantsPlay = true;
-      syncPlayingUI(true); // feedback immediato al click, poi confermato da "playing"/"error"
-      setStatus("Connessione allo stream...");
-      // Imposta la sorgente solo al primo avvio reale (click), evitando richieste automatiche.
-      if (!media.src) {
-        media.src = STREAM_URL;
-        media.load();
-      }
-      const playPromise = media.play();
-      if (playPromise && typeof playPromise.catch === "function") {
-        playPromise.catch(() => {
-          // play() rifiutata (es. blocco browser/policy): riportiamo stato coerente.
-          wantsPlay = false;
-          syncPlayingUI(false);
-          setStatus("Riproduzione non avviata. Premi Avvia per riprovare.");
-        });
-      }
+      reconnects = 0;
+      connectStream();
     };
 
     const stopPlayback = () => {
-      wantsPlay = false;
-      if (audio) {
-        audio.pause();
-      } else {
-        syncPlayingUI(false);
-        setStatus("Riproduzione in pausa.");
-      }
+      releaseStream();
+      setStatus("Riproduzione in pausa.");
     };
 
     const togglePlayback = () => {
